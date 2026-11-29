@@ -1261,3 +1261,33 @@ Messages.cpp and Game.cpp), including non-tumble completion and missing
 effect fallback; then remove the occupied-stack limitation with true
 per-object identity and advance original construction. Retail first-level
 acceptance is still outstanding. No overall completion percentage inferred.
+
+
+## Compatible physical rockfall stack settlement — 2026-11-29
+
+Original Object.cpp tracks individual falling resources at their actual
+world positions. The native counted-stack representation previously rejected
+all occupied landing floors. It now merges compatible map stacks (same
+kind and upgrade level), preserving older physical positions and appending
+new arrivals in original model order. Collection still targets and removes
+the last visible object. Scene anchors move rather than clone; if an asset
+load left a partially populated anchor array, only that mismatched stack is
+rebuilt from original resources. No pickup or stored inventory is credited
+by settlement. Active rockfalls, reserved targets, mixed-kind/level stacks
+and authored OL placements retain the safe fallback; true per-object mixed
+source ownership remains open.
+
+Portable regression fixtures cover same-kind settlement, partial migration,
+preserved old positions, physical pickup order, active/reserved destination
+rejection, incompatible sources and inventory accounting. Exact-head
+CI and real owner-asset gameplay are distinct verification stages.
+
+PTL.cpp and Messages.cpp confirm one-pass event translation and Game.cpp
+posts RockFallComplete early only when translated into a resource-generation
+event and tumbling is enabled; otherwise it posts on completion or failed
+effect spawn. The original generation functions remain unported declarations.
+PTL configuration loading and generation semantics are not claimed by this
+increment. Next: verify the original level PTL config path and translate
+RockFallComplete on the correct game clock, then introduce mixed-source
+physical object identity and authentic construction. Retail Apple Silicon
+first-level acceptance remains unverified. No completion percentage inferred.

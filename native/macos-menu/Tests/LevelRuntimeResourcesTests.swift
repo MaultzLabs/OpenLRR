@@ -561,6 +561,68 @@ private func syntheticMap(_ values: [UInt16], width: UInt32, height: UInt32) -> 
                      wholeLanding.resourceDrops[landingTile]?.count == 25)
         precondition(wholeLanding.canClearRubble(crystalTile))
 
+        // Two independently excavated walls can tumble compatible map
+        // objects onto the same floor. Preserve the older position list,
+        // append new arrivals, and collect the last physical object.
+        var compatibleCells = priorityCells
+        compatibleCells[16] = 5 // three level-zero crystals
+        let compatibleWad = syntheticWad([
+            ("Ore.map", syntheticMap(compatibleCells, width: 5, height: 5)),
+            ("Levels/GameLevels/Level01/Surf.map", terrainData),
+            ("Levels/GameLevels/Level01/Dugg.map", predugData),
+            ("Levels/GameLevels/Level01/High.map", highData)
+        ])
+        let compatibleWorld = try LevelWorld(manifest: cryOreManifest,
+            resources: GameResources(archives: [(0, compatibleWad)]))
+        let compatible = NativeExcavationState(world: compatibleWorld)
+        let firstDrill = compatible.plan(from: origin, wall: crystalTile)!
+        precondition(compatible.finish(firstDrill, raiderAt: firstDrill.approach))
+        let secondDrill = compatible.plan(from: origin, wall: oreTile)!
+        precondition(compatible.finish(secondDrill, raiderAt: secondDrill.approach))
+        let oldPositions = compatible.mapDropPositions(at: crystalTile)
+        let newPoint = NativeLevelNavigation.Point(x: Double(crystalTile.x) + 0.42,
+                                                    y: Double(crystalTile.y) + 0.58)
+        precondition(compatible.beginRockFall(at: oreTile))
+        precondition(compatible.finishRockFall(at: oreTile,
+            points: [newPoint, nil, newPoint]).count == 3)
+        precondition(compatible.resourceDrops[crystalTile]?.count == 27)
+        precondition(compatible.resourceDrops[oreTile]?.count == 1)
+        precondition(compatible.mapDropPositions(at: crystalTile) == oldPositions + [newPoint, newPoint])
+        precondition(compatible.collectDestination(at: crystalTile) == newPoint)
+        precondition(compatible.pickedUpCount(.crystal) == 0)
+        let mergedPickup = compatible.planCollect(from: crystalTile, tile: crystalTile,
+                                                  raiderID: "MergedRaider")!
+        precondition(compatible.collect(mergedPickup, raiderID: "MergedRaider",
+                                         raiderAt: crystalTile)?.kind == .crystal)
+        precondition(compatible.mapDropPositions(at: crystalTile) == oldPositions + [newPoint])
+        precondition(compatible.storedCount(.crystal) == 0)
+
+        // Even compatible stacks cannot retarget an in-flight reservation
+        // or merge into a currently animating rockfall source.
+        for reserved in [true, false] {
+            let protected = NativeExcavationState(world: compatibleWorld)
+            precondition(protected.finish(firstDrill, raiderAt: firstDrill.approach))
+            precondition(protected.finish(secondDrill, raiderAt: secondDrill.approach))
+            if reserved {
+                precondition(protected.reserveCollect(tile: crystalTile, raiderID: "Existing"))
+            } else {
+                precondition(protected.beginRockFall(at: crystalTile))
+            }
+            precondition(protected.beginRockFall(at: oreTile))
+            let previous = protected.mapDropPositions(at: oreTile)
+            precondition(protected.finishRockFall(at: oreTile,
+                points: [newPoint, newPoint, newPoint]) == previous)
+            precondition(protected.mapDropPositions(at: crystalTile) == oldPositions)
+            precondition(protected.resourceDrops[oreTile]?.count == 3)
+        }
+        // The original level-one ore cannot merge with level-zero crystals.
+        precondition(priorityState.beginRockFall(at: oreTile))
+        let incompatibleBefore = priorityState.mapDropPositions(at: oreTile)
+        precondition(priorityState.finishRockFall(at: oreTile,
+            points: Array(repeating: Optional(newPoint), count: 25)) == incompatibleBefore)
+        precondition(priorityState.resourceDrops[crystalTile]?.count == 25)
+        precondition(priorityState.resourceDrops[oreTile]?.kind == .ore)
+
         let pickupState = NativeExcavationState(
             world: cryOreWorld, originalToolStores: [originalStore])
         precondition(pickupState.finish(dropOrder, raiderAt: dropOrder.approach))

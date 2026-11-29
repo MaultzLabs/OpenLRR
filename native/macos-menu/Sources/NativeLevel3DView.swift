@@ -634,8 +634,20 @@ final class NativeLevel3DView: SCNView {
                 node.position = worldPosition(x: point.x, z: point.y)
                 resourceDropNodes[destination, default: []].append(node)
             }
-            // Missing original meshes must not prevent logical settlement;
-            // render any newly indexed destination if its genuine asset loads.
+            // A prior source or destination might have failed to load its
+            // original mesh. Never retain a partially populated anchor array:
+            // rebuild only mismatched stacks from genuine original assets so
+            // Collect's last-node ownership matches the logical positions.
+            let affected = Set(settled.map {
+                NativeLevelNavigation.Position(x: Int(floor($0.x)), y: Int(floor($0.y)))
+            })
+            for destination in affected {
+                if let anchors = resourceDropNodes[destination],
+                   anchors.count != excavation.mapDropPositions(at: destination).count {
+                    anchors.forEach { $0.removeFromParentNode() }
+                    resourceDropNodes.removeValue(forKey: destination)
+                }
+            }
             renderOriginalCryOreDrops(in: scene)
             effect.anchor.removeFromParentNode()
             activeRockFalls.removeValue(forKey: tile)

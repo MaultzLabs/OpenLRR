@@ -110,8 +110,9 @@ final class NativeExcavationState {
     /// Object.cpp keeps the rockfall's source block separately from the
     /// moving resource's world position. At completion, index physical
     /// drops by their actual landing tile so Collect routes to that tile.
-    /// The current counted-stack scheduler cannot merge different existing
-    /// sources safely: keep the original position for occupied destinations.
+    /// Compatible map stacks can merge without losing physical positions.
+    /// Keep the fallback for mixed kinds/levels, original OL sources, active
+    /// rockfalls or reserved targets until object-level task identity exists.
     /// Return final positions in original mesh order, independent of rendering.
     @discardableResult
     func finishRockFall(at tile: Position, points: [NativeLevelNavigation.Point?],
@@ -130,9 +131,13 @@ final class NativeExcavationState {
             let destination = Position(x: Int(floor(point.x)), y: Int(floor(point.y)))
             guard nav.canWalk(destination) else { return fallback }
             if destination != tile {
-                guard resourceDrops[destination] == nil,
-                      !activeRockFallTiles.contains(destination),
-                      !collectReservations.values.contains(destination) else { return fallback }
+                guard !activeRockFallTiles.contains(destination),
+                      !collectReservations.values.contains(destination),
+                      !hasPlacedResource(at: destination) else { return fallback }
+                if let target = resourceDrops[destination] {
+                    guard target.kind == deposit.kind, target.level == deposit.level,
+                          mapDropPositions(at: destination).count == target.count else { return fallback }
+                }
             }
             return point
         }
@@ -145,9 +150,13 @@ final class NativeExcavationState {
         mapDropSpawnCounts.removeValue(forKey: tile)
         settledRockFallPoints.removeValue(forKey: tile)
         for (destination, group) in groups {
-            resourceDrops[destination] = .init(kind: deposit.kind, level: deposit.level, count: group.count)
-            mapDropSpawnCounts[destination] = group.count
-            settledRockFallPoints[destination] = group
+            // Preserve older anchors and their exact positions first. New
+            // arrivals append in original mesh order, so the next Collect
+            // still removes the same last visible object from both layers.
+            let merged = mapDropPositions(at: destination) + group
+            resourceDrops[destination] = .init(kind: deposit.kind, level: deposit.level, count: merged.count)
+            mapDropSpawnCounts[destination] = merged.count
+            settledRockFallPoints[destination] = merged
         }
         return final
     }
