@@ -128,6 +128,62 @@ Bytes m1_fixture() {
     return wrap(1, 2, wire.payload, {'X','X','X','X','Y','X','Y'});
 }
 
+// Recovered OpenLRR-RNC-Regression archive's Method 1 match/multiblock
+// matrix, expressed against the consolidated caller-owned decoder API.
+void check_recovered_m1_matrix() {
+    for (unsigned blocks = 1; blocks <= 32; ++blocks) {
+        for (unsigned distance = 1; distance <= 3; ++distance) {
+            for (unsigned length = 2; length <= 5; ++length) {
+                M1Writer wire;
+                wire.bits(0, 2);
+                auto val = [&](unsigned v) {
+                    if (v == 0) wire.bits(0, 1);
+                    else if (v == 1) wire.bits(1, 2);
+                    else { wire.bits(3, 2); wire.bits(v - 2, 1); }
+                };
+                Bytes expected;
+                for (unsigned block = 0; block < blocks; ++block) {
+                    for (int table = 0; table < 3; ++table) wire.table({1, 2, 2});
+                    wire.bits(2, 16);
+                    val(distance);
+                    for (unsigned j = 0; j < distance; ++j) {
+                        const auto byte = static_cast<uint8_t>('A' + j);
+                        wire.payload.push_back(byte);
+                        expected.push_back(byte);
+                    }
+                    val(distance - 1);
+                    val(length - 2);
+                    for (unsigned j = 0; j < length; ++j)
+                        expected.push_back(expected[expected.size() - distance]);
+                    val(0);
+                }
+                decode_expected(wrap(1, blocks, wire.payload, expected), expected, "Recovered M1 matrix");
+            }
+        }
+    }
+}
+
+void check_mutated_inputs() {
+    uint32_t state = 0xa8510927;
+    auto next = [&] {
+        state = 1664525u * state + 1013904223u;
+        return state >> 16;
+    };
+    for (unsigned i = 0; i < 4096; ++i) {
+        const unsigned method = (i % 2) + 1;
+        Bytes payload(next() % 96 + 1);
+        for (auto& byte : payload) byte = static_cast<uint8_t>(next());
+        payload[0] &= static_cast<uint8_t>(method == 1 ? 0xfc : 0x3f);
+        const Bytes nominal(next() % 256);
+        const auto encoded = wrap(method, next() % 4, payload, nominal);
+        Bytes guarded(nominal.size() + 2, 0x7b);
+        const auto actual = std::span(guarded).subspan(1, nominal.size());
+        const auto status = decode_rnc(encoded, actual);
+        check(guarded.front() == 0x7b && guarded.back() == 0x7b, "Guard bytes modified");
+        check(status != RncStatus::ok || checksum(actual) == checksum(nominal), "Accepted invalid CRC");
+    }
+}
+
 struct M2Fixture { Bytes pack; Bytes raw; Bytes payload; };
 M2Fixture m2_fixture() {
     M2Writer wire;
@@ -227,6 +283,10 @@ void verify_wad(const Bytes& bytes) {
 int main(int argc, char** argv) {
     if (argc == 3 && std::string_view(argv[1]) == "--wad") { verify_wad(file(argv[2])); return 0; }
     if (argc == 3) { decode_expected(file(argv[1]), file(argv[2]), "Differential fixture mismatch"); return 0; }
+    check_recovered_m1_matrix();
+    check_mutated_inputs();
+    const Bytes crc_vector{'1','2','3','4','5','6','7','8','9'};
+    check(checksum(crc_vector) == 0xbb3d, "CRC-16/ARC known vector");
     const auto m1 = m1_fixture();
     const auto m2 = m2_fixture();
     decode_expected(m1, {'X','X','X','X','Y','X','Y'}, "Method 1 multi-block and overlap");
@@ -262,6 +322,14 @@ int main(int argc, char** argv) {
     check(openlrr_decode_rnc(m2.pack.data(), m2.pack.size(), out.data(), out.size()) == 0 && out == m2.raw,
           "C bridge Method 2");
     check(openlrr_decode_rnc(nullptr, 20, nullptr, 0) != 0, "C bridge null pointer");
+    check(lrr_rnc_decode(m2.pack.data(), m2.pack.size(), out.data(), out.size()) == 1 && out == m2.raw,
+          "Recovered transactional C bridge valid RNC2");
+    std::fill(out.begin(), out.end(), 0xa7);
+    corrupt = m2.pack;
+    corrupt[12] ^= 1;
+    check(lrr_rnc_decode(corrupt.data(), corrupt.size(), out.data(), out.size()) == 0 &&
+          std::all_of(out.begin(), out.end(), [](uint8_t byte) { return byte == 0xa7; }),
+          "Recovered transactional C bridge preserves output even on output CRC failure");
 
     auto wad_bytes = wad_fixture(m1, m2.pack, m2.raw.size());
     const auto wad = WadView::open(wad_bytes);
@@ -273,7 +341,7 @@ int main(int argc, char** argv) {
     check(wad->read(2, file3) == WadStatus::ok && file3 == Bytes({'h','i'}), "WWAD stored");
     check(wad->read(0, out) == WadStatus::size_mismatch && wad->read(3, file3) == WadStatus::not_found,
           "WWAD invalid reads");
-    wad_bytes.pop_back();
-    check(!WadView::open(wad_bytes), "Out-of-range WWAD entry");
+    for (size_t n = 0; n < wad_bytes.size(); ++n)
+        check(!WadView::open(std::span(wad_bytes).first(n)), "Truncated WWAD archive");
     return 0;
 }
