@@ -1,0 +1,51 @@
+name: Portable OpenLRR C++
+on:
+  push:
+    branches:
+      - 'dot/portable-integration-*'
+    paths:
+      - 'portable/**'
+      - '.github/workflows/portable-cpp.yml'
+permissions:
+  contents: read
+concurrency:
+  group: portable-cpp-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    # Only run on the free standard runners while the repository is public.
+    if: ${{ github.event.repository.private == false }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: x86_64
+            type: Debug
+            sanitizer: 'ON'
+          - os: macos-15
+            arch: arm64
+            type: Release
+            sanitizer: 'OFF'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Configure and build
+        shell: bash
+        env:
+          ARCH: ${{ matrix.arch }}
+          BUILD_TYPE: ${{ matrix.type }}
+          SANITIZER: ${{ matrix.sanitizer }}
+        run: |
+          test "$(uname -m)" = "$ARCH"
+          arch_args=()
+          if [[ "$ARCH" == arm64 ]]; then arch_args+=(-DCMAKE_OSX_ARCHITECTURES=arm64); fi
+          cmake -S portable -B build/portable "-DCMAKE_BUILD_TYPE=$BUILD_TYPE" "-DOPENLRR_SANITIZE=$SANITIZER" "${arch_args[@]}"
+          cmake --build build/portable --parallel 2
+      - name: Run CTest
+        env:
+          UBSAN_OPTIONS: halt_on_error=1
+        run: ctest --test-dir build/portable --output-on-failure

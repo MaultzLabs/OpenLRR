@@ -1,0 +1,18 @@
+address,portable_cpp,windows_dependencies_removed,portable_compile,regression_tests,arm64_compile,engine_integration,original_behavior,evidence
+0x0048e420,yes,yes,yes,yes,unknown,no,unknown,core/openlrr_random.h: explicit caller-provided seed; Linux CTest openlrr_random
+0x0048e430,yes,yes,yes,yes,unknown,no,unknown,core/random.cpp: recovered recurrence; Linux CTest openlrr_random
+0x00401bf0,yes,yes,yes,yes,unknown,no,unknown,AI priority name mapping; PR 109 and openlrr_ai_priority
+0x00401c30,partial,partial,yes,partial,unknown,no,unknown,AI priority names only; PR 109
+0x004092e0,yes,yes,yes,yes,unknown,no,unknown,Portable flood traversal; PR 105 and openlrr_power_grid_test
+0x00409380,yes,yes,yes,yes,unknown,no,unknown,Portable drain queue; PR 105 and openlrr_power_grid_test
+0x004093a0,yes,yes,yes,yes,unknown,no,unknown,Portable drain traversal; PR 105 and openlrr_power_grid_test
+0x0044e990,partial,partial,yes,yes,unknown,no,unknown,Fade overlay state only; PR 108 and openlrr_terrain_texture_test
+0x0044f350,partial,partial,yes,yes,unknown,no,unknown,Fade expiry pool only; PR 108 and openlrr_terrain_texture_test
+0x0044f460,yes,yes,yes,yes,unknown,no,unknown,Texture compatibility mapping; PR 108 and openlrr_terrain_texture_test
+0x0045d1c0,partial,partial,yes,yes,unknown,no,unknown,AI priority state only; PR 109
+0x0045d210,partial,partial,yes,yes,unknown,no,unknown,Priority configuration core only; PR 109
+0x0045d6b0,partial,partial,yes,yes,unknown,no,unknown,Priority reorder state only; PR 109
+0x0045d730,partial,partial,yes,yes,unknown,no,unknown,Priority reorder state only; PR 109
+0x0045d7b0,partial,partial,yes,yes,unknown,no,unknown,Priority enablement state only; PR 109
+0x0045db30,yes,yes,yes,yes,unknown,no,unknown,Ordered one-hop PTL translation; PR 106 and openlrr_ptl_tests
+0x0046d640,partial,partial,yes,yes,unknown,no,unknown,Wheel and chassis motion math only; openlrr vehicle CTest
