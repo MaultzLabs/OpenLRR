@@ -1,5 +1,7 @@
 # OpenLRR standalone C++ development board
 
+[Open the live game-to-C++ dashboard →](progress/README.md)
+
 **Milestone:** portable libraries share a Linux build and test suite. There is
 no native game executable yet. Release and ASan/UBSan results below are
 synthetic Linux checks, not original-game comparisons or ARM64 verification.

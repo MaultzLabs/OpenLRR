@@ -34,6 +34,8 @@ if(BUILD_TESTING)
     find_package(Python3 3.9 COMPONENTS Interpreter REQUIRED)
     add_test(NAME openlrr_function_board
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/function_board.py" --check)
+    add_test(NAME openlrr_live_dashboard
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/build_progress.py" --check)
     add_test(NAME openlrr_recovery_comparison
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/compare_recovery.py" --check)
     add_test(NAME openlrr_function_board_parser

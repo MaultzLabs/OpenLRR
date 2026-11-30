@@ -1,0 +1,11 @@
+[
+  {
+    "date": "2026-11-29",
+    "items": [
+      "Established the integrated Linux C++ build; added scoped terrain, AI, power, mission scripting, vehicle and audio prototypes.",
+      "Consolidated both RNC codecs and WWAD in [#112](https://github.com/MaultzLabs/OpenLRR/pull/112) and recovered terrain/atlas prototypes in [#113](https://github.com/MaultzLabs/OpenLRR/pull/113).",
+      "[Baseline `d7c139a`](https://github.com/MaultzLabs/OpenLRR/commit/d7c139ac48944b0a3b9f3a97781f55720598ab23): 18/18 Release and 18/18 ASan/UBSan Linux checks, 20 ProPack differential examples. ARM64 and retail parity unverified.",
+      "This week's focus (Nov 30–Dec 6): connect a standalone Driller Night mission from original assets through controls, victory and an isolated save. A complete retail-faithful port by Dec 6 is not established."
+    ]
+  }
+]
