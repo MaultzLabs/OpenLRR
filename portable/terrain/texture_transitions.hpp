@@ -50,18 +50,28 @@ public:
         if (id != invalid_texture) no_fade_.set(id);
     }
 
+    [[nodiscard]] bool matches(TextureId a, TextureId b) const noexcept
+    {
+        return a != invalid_texture && b != invalid_texture && mapped_[a].test(b);
+    }
+
+    [[nodiscard]] bool fades_from(TextureId id) const noexcept
+    {
+        return id != invalid_texture && !no_fade_.test(id);
+    }
+
     // Matching is explicit, symmetric and non-transitive. Even two blocks
     // with the same texture need that texture's self-mapping.
     [[nodiscard]] bool block_pair_matches(Block a, TextureId a_id, Block b, TextureId b_id,
                                           std::uint32_t width, std::uint32_t height) const noexcept
     {
         return a != b && a.x < width && b.x < width && a.y < height && b.y < height
-            && a_id != invalid_texture && b_id != invalid_texture && mapped_[a_id].test(b_id);
+            && matches(a_id, b_id);
     }
 
     [[nodiscard]] bool allows_fade(TextureId from, TextureId to) const noexcept
     {
-        return from != invalid_texture && to != invalid_texture && from != to && !no_fade_.test(from);
+        return to != invalid_texture && from != to && fades_from(from);
     }
 
 private:
