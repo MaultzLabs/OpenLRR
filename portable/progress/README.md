@@ -3,6 +3,8 @@
 One row per documented original executable address. Use a system link to inspect its functions and evidence.
 Missing evidence means **unverified**, not necessarily that no prototype exists.
 
+The active native base is now [lrr-portable beta3](../../UPSTREAM-ADOPTION.md). The counts below are for OpenLRR’s earlier independent C++ work; upstream evidence uses a different original executable and is tracked separately.
+
 ## Current coverage
 
 | Game system / function list | Indexed | Recovered bodies | C++ implemented | C++ partial | Linux compiled | ARM64 verified | In C++ game | Retail verified |
@@ -37,9 +39,9 @@ Neither number represents how much of the game is playable. Only tested whole-ga
 
 ## Playable milestones
 
-All four are open in the standalone build. The separate Swift playtest is reference evidence only.
+All four still require owned-data acceptance on Apple Silicon. The beta’s Linux fixture tests and the separate Swift playtest are reference evidence only.
 
-- [ ] **Original archives and level:** Load owned retail resources; boot Driller Night without Wine or the Windows executable.
+- [ ] **Original archives and level:** Boot the adopted native beta with owned retail resources and reach Driller Night without Wine.
 - [ ] **Playable mission loop:** Display the level and HUD, accept controls, drill, collect, deposit and reach the real mission objective.
 - [ ] **Victory, save and next mission:** Save to an isolated profile, restart, reload, and confirm actual unlock without scripted completion shortcuts.
 - [ ] **Full campaign and game systems:** Verify every mission and supported game system on Apple Silicon, including menus, creatures, vehicles, construction, audio and saves.
@@ -55,6 +57,9 @@ All four are open in the standalone build. The separate Swift playtest is refere
 - Integrated [#115](https://github.com/MaultzLabs/OpenLRR/pull/115): a standalone CLI reads the Level01 configuration and six map layers from prioritized WWADs in a synthetic test.
 - Integrated [#114](https://github.com/MaultzLabs/OpenLRR/pull/114): a separate synthetic C++ loop drills two walls, collects and deposits five crystals, and wins deterministically. The retail level and this loop are not wired together.
 - Added a tested terrain BMP reader and cache that resolves atlas material IDs through stored and RNC2 WWAD entries.
+- Adopted the full LGPL lrr-portable beta3 source as the native development base on the integration branch. Existing OpenLRR prototype counts remain separate.
+- Upstream beta3 built natively on Linux x86-64: 247 CTests passed, 12 graphics checks skipped, 0 failures; 91 tool tests passed.
+- Next: check the owned asset sets and run the separate beta on Apple Silicon using scratch saves. Both connected Macs were offline at the last check.
 
 ## Sources and history
 

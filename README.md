@@ -5,7 +5,15 @@ An open source re-implementation of [LEGO Rock Raiders (PC)][Wikipedia_LRR]. Thi
 OpenLRR is not associated with The LEGO Group or Data Design Interactive. When using the name "OpenLRR" within this project, the **L** must never be expanded (i.e. do not write "Open _LEGO_ Rock Raiders").
 
 
-## Instructions
+## Native macOS and Linux development
+
+The active native development lane builds on the full LGPL
+[lrr-portable](https://github.com/robbert229/lrr-portable) engine, pinned as a
+submodule. See [source, build, and test notes](UPSTREAM-ADOPTION.md). Our
+independent prototypes and original-executable progress inventory are retained
+as references, not counted as upstream work.
+
+## Instructions for the legacy Windows fork
 
 Running OpenLRR requires a working installation of LEGO Rock Raiders, and building in Visual Studio 2019.
 

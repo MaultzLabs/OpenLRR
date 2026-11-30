@@ -1,0 +1,3 @@
+[submodule "upstream/lrr-portable"]
+	path = upstream/lrr-portable
+	url = https://github.com/robbert229/lrr-portable.git

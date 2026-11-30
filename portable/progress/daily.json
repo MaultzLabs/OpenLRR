@@ -8,7 +8,10 @@
       "This week's focus (Nov 30\u2013Dec 6): connect a standalone Driller Night mission from original assets through controls, victory and an isolated save. A complete retail-faithful port by Dec 6 is not established.",
       "Integrated [#115](https://github.com/MaultzLabs/OpenLRR/pull/115): a standalone CLI reads the Level01 configuration and six map layers from prioritized WWADs in a synthetic test.",
       "Integrated [#114](https://github.com/MaultzLabs/OpenLRR/pull/114): a separate synthetic C++ loop drills two walls, collects and deposits five crystals, and wins deterministically. The retail level and this loop are not wired together.",
-      "Added a tested terrain BMP reader and cache that resolves atlas material IDs through stored and RNC2 WWAD entries."
+      "Added a tested terrain BMP reader and cache that resolves atlas material IDs through stored and RNC2 WWAD entries.",
+      "Adopted the full LGPL lrr-portable beta3 source as the native development base on the integration branch. Existing OpenLRR prototype counts remain separate.",
+      "Upstream beta3 built natively on Linux x86-64: 247 CTests passed, 12 graphics checks skipped, 0 failures; 91 tool tests passed.",
+      "Next: check the owned asset sets and run the separate beta on Apple Silicon using scratch saves. Both connected Macs were offline at the last check."
     ]
   }
 ]

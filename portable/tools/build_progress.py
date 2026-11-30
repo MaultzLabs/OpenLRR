@@ -36,7 +36,7 @@ GROUPS = {
     "unclassified": ("Other / not yet classified", "All remaining names stay visible. A missing mapping is not a completed feature.", ""),
 }
 CHECKS = [
-    ("Original archives and level", "Load owned retail resources; boot Driller Night without Wine or the Windows executable."),
+    ("Original archives and level", "Boot the adopted native beta with owned retail resources and reach Driller Night without Wine."),
     ("Playable mission loop", "Display the level and HUD, accept controls, drill, collect, deposit and reach the real mission objective."),
     ("Victory, save and next mission", "Save to an isolated profile, restart, reload, and confirm actual unlock without scripted completion shortcuts."),
     ("Full campaign and game systems", "Verify every mission and supported game system on Apple Silicon, including menus, creatures, vehicles, construction, audio and saves."),
@@ -85,6 +85,7 @@ def generate():
     markdown = ["# OpenLRR: Game-to-C++ progress", "",
         "One row per documented original executable address. Use a system link to inspect its functions and evidence.",
         "Missing evidence means **unverified**, not necessarily that no prototype exists.", "",
+        "The active native base is now [lrr-portable beta3](../../UPSTREAM-ADOPTION.md). The counts below are for OpenLRR’s earlier independent C++ work; upstream evidence uses a different original executable and is tracked separately.", "",
         "## Current coverage", "",
         "| Game system / function list | Indexed | Recovered bodies | C++ implemented | C++ partial | Linux compiled | ARM64 verified | In C++ game | Retail verified |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -104,7 +105,7 @@ def generate():
       "## What the C++ build can do", ""])
     for label, description, _ in GROUPS.values():
         markdown.append(f"- **{label}:** {description}")
-    markdown += ["", "## Playable milestones", "", "All four are open in the standalone build. The separate Swift playtest is reference evidence only.", ""]
+    markdown += ["", "## Playable milestones", "", "All four still require owned-data acceptance on Apple Silicon. The beta’s Linux fixture tests and the separate Swift playtest are reference evidence only.", ""]
     markdown += [f"- [ ] **{title}:** {description}" for title, description in CHECKS]
     days = json.loads((DIR / "daily.json").read_text(encoding="utf-8"))
     if not days or [d["date"] for d in days] != sorted({d["date"] for d in days},reverse=True):
