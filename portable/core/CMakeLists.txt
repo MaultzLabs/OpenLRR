@@ -1,0 +1,8 @@
+add_library(openlrr_portable_core STATIC random.cpp)
+target_compile_features(openlrr_portable_core PUBLIC cxx_std_17)
+target_include_directories(openlrr_portable_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+if(BUILD_TESTING)
+    add_executable(openlrr_random_test ../tests/random_test.c)
+    target_link_libraries(openlrr_random_test PRIVATE openlrr_portable_core)
+    add_test(NAME openlrr_random COMMAND openlrr_random_test)
+endif()

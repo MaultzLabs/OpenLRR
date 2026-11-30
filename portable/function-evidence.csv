@@ -1,0 +1,38 @@
+address,portable_cpp,windows_dependencies_removed,portable_compile,regression_tests,arm64_compile,engine_integration,original_behavior,evidence
+0x0048e420,yes,yes,yes,yes,unknown,no,unknown,core/openlrr_random.h: explicit caller-provided seed; Linux CTest openlrr_random
+0x0048e430,yes,yes,yes,yes,unknown,no,unknown,core/random.cpp: recovered recurrence; Linux CTest openlrr_random
+0x00401bf0,yes,yes,yes,yes,unknown,no,unknown,AI priority name mapping; PR 109 and openlrr_ai_priority
+0x00401c30,partial,partial,yes,partial,unknown,no,unknown,AI priority names only; PR 109
+0x004092e0,yes,yes,yes,yes,unknown,no,unknown,Portable flood traversal; PR 105 and openlrr_power_grid_test
+0x00409380,yes,yes,yes,yes,unknown,no,unknown,Portable drain queue; PR 105 and openlrr_power_grid_test
+0x004093a0,yes,yes,yes,yes,unknown,no,unknown,Portable drain traversal; PR 105 and openlrr_power_grid_test
+0x0044e990,partial,partial,yes,yes,unknown,no,unknown,Fade overlay state only; PR 108 and openlrr_terrain_texture_test
+0x0044f350,partial,partial,yes,yes,unknown,no,unknown,Fade expiry pool only; PR 108 and openlrr_terrain_texture_test
+0x0044f460,yes,yes,yes,yes,unknown,no,unknown,Texture compatibility mapping; PR 108 and openlrr_terrain_texture_test
+0x0045d1c0,partial,partial,yes,yes,unknown,no,unknown,AI priority state only; PR 109
+0x0045d210,partial,partial,yes,yes,unknown,no,unknown,Priority configuration core only; PR 109
+0x0045d6b0,partial,partial,yes,yes,unknown,no,unknown,Priority reorder state only; PR 109
+0x0045d730,partial,partial,yes,yes,unknown,no,unknown,Priority reorder state only; PR 109
+0x0045d7b0,partial,partial,yes,yes,unknown,no,unknown,Priority enablement state only; PR 109
+0x0045db30,yes,yes,yes,yes,unknown,no,unknown,Ordered one-hop PTL translation; PR 106 and openlrr_ptl_tests
+0x0046d640,partial,partial,yes,yes,unknown,no,unknown,Wheel and chassis motion math only; openlrr vehicle CTest
+0x0049ca80,partial,partial,yes,yes,unknown,no,unknown,Exact-sized C bridge instead of legacy dynamic allocation; PR 112
+0x0049cb00,yes,yes,yes,yes,unknown,no,unknown,Portable RNC dispatch and verification; PR 112 and openlrr_asset_test
+0x0049cba0,yes,yes,yes,yes,unknown,no,unknown,Portable RNC1 output compared to ProPack; PR 112
+0x0049cd20,yes,yes,yes,yes,unknown,no,unknown,Portable RNC2 output compared to ProPack; PR 112
+0x0048b7a0,partial,partial,yes,yes,unknown,no,unknown,Portable WWAD namespace parser and entry decode; PR 112
+0x0044f900,partial,partial,yes,yes,unknown,no,unknown,Recovered block-center prototype; PR 113 coordinate regression
+0x0044f990,partial,partial,yes,yes,unknown,no,unknown,Recovered truncating inverse prototype; PR 113 coordinate regression
+0x0044fc00,partial,partial,yes,yes,unknown,no,unknown,Recovered triangle interpolation prototype; PR 113 geometry regression
+0x00450390,partial,partial,yes,yes,unknown,no,unknown,Recovered corner sampling prototype; PR 113 geometry regression
+0x004517b0,partial,partial,yes,yes,unknown,no,unknown,Recovered two-diagonal normals prototype; PR 113 geometry regression
+0x00450c20,partial,partial,yes,yes,unknown,no,unknown,Recovered active tile wobble state; PR 113 water UV regression
+0x00450e20,partial,partial,yes,yes,unknown,no,unknown,Recovered UV target prototype without renderer or retail RNG; PR 113
+0x00489ef0,partial,partial,yes,yes,unknown,no,unknown,Uncompressed terrain BMP decoding and atlas cache; stored and RNC2 synthetic WWAD fixtures
+0x004297c0,partial,partial,yes,yes,unknown,no,unknown,Level01 map bootstrap only; no retail game or scripts; PR 115
+0x0042b440,partial,partial,yes,yes,unknown,no,unknown,Checked source MAP and dimension loading; no live map integration; PR 115
+0x0042bc50,partial,partial,yes,yes,unknown,no,unknown,Predug MAP bytes and dimensions only; PR 115
+0x0042c3b0,partial,partial,yes,yes,unknown,no,unknown,Terrain MAP bytes and dimensions only; PR 115
+0x0042c5d0,partial,partial,yes,yes,unknown,no,unknown,CryOre MAP bytes and dimensions only; PR 115
+0x0042c690,partial,partial,yes,yes,unknown,no,unknown,Power path MAP bytes and dimensions only; PR 115
+0x0042cbc0,partial,partial,yes,yes,unknown,no,unknown,Block pointers MAP bytes and dimensions only; PR 115

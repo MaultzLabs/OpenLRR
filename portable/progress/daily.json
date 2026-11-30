@@ -1,0 +1,17 @@
+[
+  {
+    "date": "2026-11-29",
+    "items": [
+      "Established the integrated Linux C++ build; added scoped terrain, AI, power, mission scripting, vehicle and audio prototypes.",
+      "Consolidated both RNC codecs and WWAD in [#112](https://github.com/MaultzLabs/OpenLRR/pull/112) and recovered terrain/atlas prototypes in [#113](https://github.com/MaultzLabs/OpenLRR/pull/113).",
+      "[Baseline `d7c139a`](https://github.com/MaultzLabs/OpenLRR/commit/d7c139ac48944b0a3b9f3a97781f55720598ab23): 18/18 Release and 18/18 ASan/UBSan Linux checks, 20 ProPack differential examples. ARM64 and retail parity unverified.",
+      "This week's focus (Nov 30\u2013Dec 6): connect a standalone Driller Night mission from original assets through controls, victory and an isolated save. A complete retail-faithful port by Dec 6 is not established.",
+      "Integrated [#115](https://github.com/MaultzLabs/OpenLRR/pull/115): a standalone CLI reads the Level01 configuration and six map layers from prioritized WWADs in a synthetic test.",
+      "Integrated [#114](https://github.com/MaultzLabs/OpenLRR/pull/114): a separate synthetic C++ loop drills two walls, collects and deposits five crystals, and wins deterministically. The retail level and this loop are not wired together.",
+      "Added a tested terrain BMP reader and cache that resolves atlas material IDs through stored and RNC2 WWAD entries.",
+      "Adopted the full LGPL lrr-portable beta3 source as the native development base on the integration branch. Existing OpenLRR prototype counts remain separate.",
+      "Upstream beta3 built natively on Linux x86-64: 247 CTests passed, 12 graphics checks skipped, 0 failures; 91 tool tests passed.",
+      "Next: check the owned asset sets and run the separate beta on Apple Silicon using scratch saves. Both connected Macs were offline at the last check."
+    ]
+  }
+]
