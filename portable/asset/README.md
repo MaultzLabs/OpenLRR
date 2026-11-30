@@ -11,7 +11,11 @@ legacy executable addresses. Encrypted streams are not supported.
 The asset module reads stored and RNC-compressed WWAD entries. The caller
 controls all output allocations and should enforce a per-resource size cap.
 `RncBridge.h` exposes a C ABI for callers with an already parsed RNC entry;
-it is not wired into the existing Swift application in this change.
+it is not wired into the existing Swift application in this change. It also
+preserves the archived `lrr_rnc_decode` entry point, which reports boolean
+success, leaves output untouched on failure and keeps the original 4MB cap.
+The tests consolidate the archived Method 1 match/overlap matrix against the
+new bounded decoder rather than maintaining a second production implementation.
 
 From the repository root (requires a C++20 compiler):
 

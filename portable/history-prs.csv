@@ -1,0 +1,114 @@
+number,month,state,title,url
+1,2026-10,open_draft,"Benchmark loop v2: portable telemetry, private upload retries, and safe DirectDraw A/B",https://github.com/MaultzLabs/OpenLRR/pull/1
+2,2026-10,open_draft,"OpenLRR AI lab stage 1: read-only observer and verified GDI performance experiment",https://github.com/MaultzLabs/OpenLRR/pull/2
+3,2026-10,merged,"Opt-in cloud AI graphics experiment launcher (no game changes)",https://github.com/MaultzLabs/OpenLRR/pull/3
+4,2026-10,closed_unmerged,"Superseded by merged PR #6 — adaptive evidence and human review",https://github.com/MaultzLabs/OpenLRR/pull/4
+5,2026-10,merged,"Add phase-aware OpenLRR menu diagnostics (no rendering changes)",https://github.com/MaultzLabs/OpenLRR/pull/5
+6,2026-10,merged,"Consolidate adaptive evidence and human-feedback research gates",https://github.com/MaultzLabs/OpenLRR/pull/6
+7,2026-10,merged,"Fix default research policy when no human review exists",https://github.com/MaultzLabs/OpenLRR/pull/7
+8,2026-10,merged,"Wire verified Mac diagnostics into AI research and bounded cloud tests",https://github.com/MaultzLabs/OpenLRR/pull/8
+9,2026-10,merged,"Classify long DirectDraw stalls using diagnostic thread CPU versus wall time",https://github.com/MaultzLabs/OpenLRR/pull/9
+10,2026-10,merged,"Stage AI compiled candidates in verified quarantine, never execute or install",https://github.com/MaultzLabs/OpenLRR/pull/10
+11,2026-10,merged,"Add opt-in Mac background scanner for quarantined AI candidates, without execution",https://github.com/MaultzLabs/OpenLRR/pull/11
+12,2026-10,merged,"Add verified, deduplicating research controller and authenticated feedback linkage",https://github.com/MaultzLabs/OpenLRR/pull/12
+13,2026-10,merged,"Hand verified supervised A/B runs to deduplicating AI research controller",https://github.com/MaultzLabs/OpenLRR/pull/13
+14,2026-10,open_draft,"[LAB ONLY] Visual QA screenshots, video regression scoring & repair feedback",https://github.com/MaultzLabs/OpenLRR/pull/14
+15,2026-10,merged,"Introduce real source-DLL A/B trials with verified quarantined candidates and baseline provenance",https://github.com/MaultzLabs/OpenLRR/pull/15
+16,2026-10,merged,"Stage trusted Mac benchmark helpers and restore Downloads during true source-DLL A/B trials",https://github.com/MaultzLabs/OpenLRR/pull/16
+17,2026-10,merged,"Include verified process-exit receipts in private Mac benchmark evidence",https://github.com/MaultzLabs/OpenLRR/pull/17
+18,2026-10,merged,"Verify source-change A/B evidence in GitHub using private lifecycle receipts",https://github.com/MaultzLabs/OpenLRR/pull/18
+19,2026-10,merged,"Publish source-DLL A/B manifests only after private receipt checks",https://github.com/MaultzLabs/OpenLRR/pull/19
+20,2026-10,merged,"Connect supervised two-DLL trials to private cloud evidence automation",https://github.com/MaultzLabs/OpenLRR/pull/20
+21,2026-10,open_draft,"[LAB ONLY] Bind visual QA to verified TEST captures and route scored evidence safely",https://github.com/MaultzLabs/OpenLRR/pull/21
+22,2026-10,open_draft,"[EXPERIMENTAL TEST-ONLY] Guarded macOS window screenshot capture preflight",https://github.com/MaultzLabs/OpenLRR/pull/22
+23,2026-10,open_draft,"[LAB ONLY] Strict TEST capture timing correlation and fail-closed visual evidence gate",https://github.com/MaultzLabs/OpenLRR/pull/23
+24,2026-10,merged,"Queue inert research tickets from verified controller decisions without running AI or games",https://github.com/MaultzLabs/OpenLRR/pull/24
+25,2026-10,merged,"Bridge verified isolated candidate A/B failures into inert research ticket queue",https://github.com/MaultzLabs/OpenLRR/pull/25
+26,2026-10,open_draft,"[LAB ONLY] Verified visual QA review packets and opt-in private GitHub review handoff",https://github.com/MaultzLabs/OpenLRR/pull/26
+27,2026-10,merged,"Safely publish validated research tickets to private evidence repository",https://github.com/MaultzLabs/OpenLRR/pull/27
+28,2026-10,merged,"Independently verify private research tickets against genuine A/B run evidence",https://github.com/MaultzLabs/OpenLRR/pull/28
+29,2026-10,merged,"Gate one tool-free AI research call behind verified evidence and immutable private budget reservations",https://github.com/MaultzLabs/OpenLRR/pull/29
+30,2026-10,merged,"Discover unclaimed private research tickets and ground one-call AI plans in verified numeric A/B evidence",https://github.com/MaultzLabs/OpenLRR/pull/30
+31,2026-10,merged,"Install opt-in, one-call-per-day AI research scheduler without changing game source",https://github.com/MaultzLabs/OpenLRR/pull/31
+32,2026-10,merged,"Fail closed on Wine TEST drive mappings that expose Mac files to untrusted DLLs",https://github.com/MaultzLabs/OpenLRR/pull/32
+33,2026-10,merged,"Ground OpenLRR AI graphics research in verified Mac CPU-stall measurements",https://github.com/MaultzLabs/OpenLRR/pull/33
+34,2026-10,merged,"Build a finite, opt-in unattended Mac TEST diagnostic worker with no AI DLL execution",https://github.com/MaultzLabs/OpenLRR/pull/34
+35,2026-10,merged,"Build reproducible native LEGO Rock Raiders MAP draft composer and verifier",https://github.com/MaultzLabs/OpenLRR/pull/35
+36,2026-10,merged,"Create constrained tool-free AI mission designer backed by validated native LRR map composer",https://github.com/MaultzLabs/OpenLRR/pull/36
+37,2026-10,merged,"Harden game-composer output containment and scheduled Mac worker Homebrew PATH",https://github.com/MaultzLabs/OpenLRR/pull/37
+38,2026-10,merged,"Add bounded native macOS TEST-only Wine CPU stack sampling with private local evidence",https://github.com/MaultzLabs/OpenLRR/pull/38
+39,2026-10,open_draft,"[REVIEW REQUIRED] Unified bounded Mac main-menu diagnostic sessions using reviewed DLL only",https://github.com/MaultzLabs/OpenLRR/pull/39
+40,2026-10,open_draft,"[REVIEW REQUIRED] Sample verified slow menu presentation and categorize local Mac stack hotspots",https://github.com/MaultzLabs/OpenLRR/pull/40
+41,2026-10,open_draft,"[REVIEW REQUIRED] Separate post-movie DirectDraw stalls from animation in existing benchmark CSVs",https://github.com/MaultzLabs/OpenLRR/pull/41
+42,2026-10,open_draft,"[REVIEW REQUIRED] Unblock Mac CPU sampler's TEST telemetry writer attribution",https://github.com/MaultzLabs/OpenLRR/pull/42
+43,2026-10,open_draft,"[REVIEW REQUIRED] Distinguish LegoRR from inherited writable Wine file handles",https://github.com/MaultzLabs/OpenLRR/pull/43
+44,2026-10,closed_unmerged,"[REJECTED: BLACK SCREEN] Experimental CPU DIB presenter — Mac validation failed",https://github.com/MaultzLabs/OpenLRR/pull/44
+45,2026-10,open_draft,"[REVIEW REQUIRED] Passive original-renderer MainLoop / D3DRM Update timing probe",https://github.com/MaultzLabs/OpenLRR/pull/45
+46,2026-10,open_draft,"[REVIEW REQUIRED] Private telemetry whitelist + one-run Wine CPU profiler",https://github.com/MaultzLabs/OpenLRR/pull/46
+47,2026-10,merged,"Native Mac: execute original NERPs bytecode with bounded callbacks",https://github.com/MaultzLabs/OpenLRR/pull/47
+48,2026-10,merged,"Automatically correlate short Rock Raiders MP4 clips with source-grounded inputs and NERPs timeline",https://github.com/MaultzLabs/OpenLRR/pull/48
+49,2026-10,merged,"Index video, Wine and NERPs evidence automatically as each Mac clip finalizes",https://github.com/MaultzLabs/OpenLRR/pull/49
+50,2026-10,merged,"Verify and package existing OpenLRR gameplay MP4 recovery clips",https://github.com/MaultzLabs/OpenLRR/pull/50
+51,2026-10,merged,"Native gameplay: persistent NERPs registers, timers, tutorial flags and live mission ticks",https://github.com/MaultzLabs/OpenLRR/pull/51
+52,2026-10,merged,"Finalize 90-second game capture clips with verified video, audio and menu evidence",https://github.com/MaultzLabs/OpenLRR/pull/52
+53,2026-10,merged,"Prevent silent partial gameplay captures and attest synchronized telemetry streams",https://github.com/MaultzLabs/OpenLRR/pull/53
+54,2026-10,merged,"Make full diagnostic capture mandatory, preserve Wine/NERPs and all game key inputs",https://github.com/MaultzLabs/OpenLRR/pull/54
+55,2026-10,merged,"Bridge real Mac gameplay captures and Windows virtual playtests without false parity claims",https://github.com/MaultzLabs/OpenLRR/pull/55
+56,2026-10,merged,"Native Mac: interactive NERPs tutorial Next messages and real Rock Raider selection",https://github.com/MaultzLabs/OpenLRR/pull/56
+57,2026-10,closed_unmerged,"Native first tutorial: honor original NERPs map, Raider-selection and camera restrictions",https://github.com/MaultzLabs/OpenLRR/pull/57
+58,2026-10,open_draft,"Native gameplay: session-only excavation, updated cave geometry and Raider routing",https://github.com/MaultzLabs/OpenLRR/pull/58
+59,2026-10,open_draft,"Native Mac gameplay: excavate mineable walls from selected Rock Raiders",https://github.com/MaultzLabs/OpenLRR/pull/59
+60,2026-10,merged,"Port original NERPs tutorial controls on top of latest native message gameplay",https://github.com/MaultzLabs/OpenLRR/pull/60
+61,2026-10,open_draft,"Restore terrain textures, separate mission audio, and add continuous wall-safe movement",https://github.com/MaultzLabs/OpenLRR/pull/61
+62,2026-10,open_draft,"Load original Raider standing and walking activity models",https://github.com/MaultzLabs/OpenLRR/pull/62
+63,2026-10,open_draft,"Native first-person Raider camera and swept-clearance keyboard steering",https://github.com/MaultzLabs/OpenLRR/pull/63
+64,2026-10,open_draft,"Mission UI: original message panel and configured Next arrow",https://github.com/MaultzLabs/OpenLRR/pull/64
+65,2026-10,open_draft,"Native Raider movement: swept collision with other live Raiders",https://github.com/MaultzLabs/OpenLRR/pull/65
+66,2026-10,open_draft,"Connect native mission terrain, atmosphere, group controls and NERPs to original assets",https://github.com/MaultzLabs/OpenLRR/pull/66
+67,2026-10,open_draft,"Native first tutorial: hold NERPs message timer until Next acknowledgement",https://github.com/MaultzLabs/OpenLRR/pull/67
+68,2026-10,open_draft,"Native movement: avoid original OL building foundation tiles",https://github.com/MaultzLabs/OpenLRR/pull/68
+69,2026-10,open_draft,"Native first person: use original Raider LWS camera-null frame",https://github.com/MaultzLabs/OpenLRR/pull/69
+70,2026-10,open_draft,"Native first person: track original animated camera null while drilling",https://github.com/MaultzLabs/OpenLRR/pull/70
+71,2026-10,open_draft,"Native first-person: source-grounded camera-null positional damping",https://github.com/MaultzLabs/OpenLRR/pull/71
+72,2026-10,open_draft,"Native first person: preserve original Camera_Update directional damping",https://github.com/MaultzLabs/OpenLRR/pull/72
+73,2026-11,open_draft,"Native models: align retail LightWave coordinate basis with SceneKit cave",https://github.com/MaultzLabs/OpenLRR/pull/73
+74,2026-11,open_draft,"Native first person: follow original camera-null facing, pitch and AE flip",https://github.com/MaultzLabs/OpenLRR/pull/74
+75,2026-11,open_draft,"Native drilling: original Pilot wall times and real WAV loop/fade cues",https://github.com/MaultzLabs/OpenLRR/pull/75
+76,2026-11,open_draft,"Native movement: honor original Pilot collision radius and CollBox",https://github.com/MaultzLabs/OpenLRR/pull/76
+77,2026-11,open_draft,"Native first person: load original Pilot FPPoly mesh LOD and swap animated parts",https://github.com/MaultzLabs/OpenLRR/pull/77
+78,2026-11,open_draft,"Native first-person: switch original FPPoly camera sets with animated nulls",https://github.com/MaultzLabs/OpenLRR/pull/78
+79,2026-11,open_draft,"Native FPPoly: keep first-person body visibility in sync with active Raider animation",https://github.com/MaultzLabs/OpenLRR/pull/79
+80,2026-11,open_draft,"Native gameplay: accumulate wall drill damage across cancelled and paused orders",https://github.com/MaultzLabs/OpenLRR/pull/80
+81,2026-11,open_draft,"Native gameplay: clear original four-layer rubble with Spade/Clear task",https://github.com/MaultzLabs/OpenLRR/pull/81
+82,2026-11,open_draft,"Native gameplay: honor original Pilot CanClearRubble before clearing",https://github.com/MaultzLabs/OpenLRR/pull/82
+83,2026-11,open_draft,"Native gameplay: decode original CryOreMap and spawn authentic resource drops",https://github.com/MaultzLabs/OpenLRR/pull/83
+84,2026-11,open_draft,"Native gameplay: carry original CryOreMap drops and deposit at real Toolstation",https://github.com/MaultzLabs/OpenLRR/pull/84
+85,2026-11,open_draft,"Native gameplay: read real ore/crystal pickup and Toolstation storage in original NERPs",https://github.com/MaultzLabs/OpenLRR/pull/85
+86,2026-11,open_draft,"Native gameplay: wait for original Pilot Collect/Deposit animations before crediting resources",https://github.com/MaultzLabs/OpenLRR/pull/86
+87,2026-11,open_draft,"Native gameplay: attach original carried ore/crystal LWOB to Pilot CarryNull",https://github.com/MaultzLabs/OpenLRR/pull/87
+88,2026-11,open_draft,"Native gameplay: honor original NPL level success/failure and render authored objective endings",https://github.com/MaultzLabs/OpenLRR/pull/88
+89,2026-11,open_draft,"Native gameplay: continue real Collect/Deposit tasks after a completed Toolstation delivery",https://github.com/MaultzLabs/OpenLRR/pull/89
+90,2026-11,open_draft,"Native gameplay: dispatch first idle Raider Collect job for real dropped resources",https://github.com/MaultzLabs/OpenLRR/pull/90
+91,2026-11,open_draft,"Native gameplay: honor original crystal priorities and reserve individual Collect units",https://github.com/MaultzLabs/OpenLRR/pull/91
+92,2026-11,open_draft,"Native gameplay: let separate idle Raiders collect distinct resources concurrently",https://github.com/MaultzLabs/OpenLRR/pull/92
+93,2026-11,open_draft,"Native gameplay: recover carried resources after interrupted Toolstation deposits",https://github.com/MaultzLabs/OpenLRR/pull/93
+94,2026-11,open_draft,"Native campaign: unlock original linked missions after verified NERPs victory (session only)",https://github.com/MaultzLabs/OpenLRR/pull/94
+95,2026-11,open_draft,"Native campaign: opt-in separate progress export/import without touching PC saves",https://github.com/MaultzLabs/OpenLRR/pull/95
+96,2026-11,open_draft,"Native gameplay: collect authentic pre-placed OL crystals and ore",https://github.com/MaultzLabs/OpenLRR/pull/96
+97,2026-11,open_draft,"Native gameplay: dispatch idle Raiders to original four-stage Spade rubble tasks",https://github.com/MaultzLabs/OpenLRR/pull/97
+98,2026-11,open_draft,"Native first-person: continue other Raiders' Collect, Deposit and Clear AI",https://github.com/MaultzLabs/OpenLRR/pull/98
+99,2026-11,open_draft,"Native gameplay: target the visible drilled resource without moving remaining meshes",https://github.com/MaultzLabs/OpenLRR/pull/99
+100,2026-11,open_draft,"Native gameplay: play configured original rockfall LWS and tumble resource meshes",https://github.com/MaultzLabs/OpenLRR/pull/100
+101,2026-11,open_draft,"Native gameplay: play original RockBreak sound when drilling opens a wall",https://github.com/MaultzLabs/OpenLRR/pull/101
+102,2026-11,open_draft,"Native gameplay: honor original rockfall slot limits and final-frame completion",https://github.com/MaultzLabs/OpenLRR/pull/102
+103,2026-11,open_draft,"Native gameplay: collect original rockfall resources from their actual landing tiles",https://github.com/MaultzLabs/OpenLRR/pull/103
+104,2026-11,open_draft,"Native gameplay: preserve compatible resources landing on occupied floors",https://github.com/MaultzLabs/OpenLRR/pull/104
+105,2026-11,open_draft,"Port recovered construction power-grid traversal to C++20",https://github.com/MaultzLabs/OpenLRR/pull/105
+106,2026-11,open_draft,"Port ordered PTL event translation to portable C++",https://github.com/MaultzLabs/OpenLRR/pull/106
+107,2026-11,open_draft,"Port original Sound3D PCM input to portable C++",https://github.com/MaultzLabs/OpenLRR/pull/107
+108,2026-11,open_draft,"Port Map3D texture matching, UV rotations and fade state to C++",https://github.com/MaultzLabs/OpenLRR/pull/108
+109,2026-11,open_draft,"Portable C++: recovered AI priority table and level controls",https://github.com/MaultzLabs/OpenLRR/pull/109
+110,2026-11,open_draft,"Port vehicle ground contact and wheel rolling to C++",https://github.com/MaultzLabs/OpenLRR/pull/110
+111,2026-11,open_draft,"Build the standalone C++ OpenLRR integration baseline",https://github.com/MaultzLabs/OpenLRR/pull/111
+112,2026-11,open_draft,"Add portable RNC and WWAD asset intake",https://github.com/MaultzLabs/OpenLRR/pull/112
+113,2026-11,open_draft,"Recover portable terrain geometry, water wobble and atlas selection",https://github.com/MaultzLabs/OpenLRR/pull/113

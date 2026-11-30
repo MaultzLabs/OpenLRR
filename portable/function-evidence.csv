@@ -21,3 +21,10 @@ address,portable_cpp,windows_dependencies_removed,portable_compile,regression_te
 0x0049cba0,yes,yes,yes,yes,unknown,no,unknown,Portable RNC1 output compared to ProPack; PR 112
 0x0049cd20,yes,yes,yes,yes,unknown,no,unknown,Portable RNC2 output compared to ProPack; PR 112
 0x0048b7a0,partial,partial,yes,yes,unknown,no,unknown,Portable WWAD namespace parser and entry decode; PR 112
+0x0044f900,partial,partial,yes,yes,unknown,no,unknown,Recovered block-center prototype; PR 113 coordinate regression
+0x0044f990,partial,partial,yes,yes,unknown,no,unknown,Recovered truncating inverse prototype; PR 113 coordinate regression
+0x0044fc00,partial,partial,yes,yes,unknown,no,unknown,Recovered triangle interpolation prototype; PR 113 geometry regression
+0x00450390,partial,partial,yes,yes,unknown,no,unknown,Recovered corner sampling prototype; PR 113 geometry regression
+0x004517b0,partial,partial,yes,yes,unknown,no,unknown,Recovered two-diagonal normals prototype; PR 113 geometry regression
+0x00450c20,partial,partial,yes,yes,unknown,no,unknown,Recovered active tile wobble state; PR 113 water UV regression
+0x00450e20,partial,partial,yes,yes,unknown,no,unknown,Recovered UV target prototype without renderer or retail RNG; PR 113

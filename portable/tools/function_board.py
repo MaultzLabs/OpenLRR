@@ -10,6 +10,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+IMAGE_BASE = 0x00400000
+TEXT_START, TEXT_END = 0x00401000, 0x0049E0B5
 MARK = re.compile(r"<LegoRR\.exe\s+@(?:0x)?([0-9a-f]{8})>", re.I)
 IDENT = r"[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*"
 CALL = re.compile(r"(" + IDENT + r")\s*\(")
@@ -40,6 +42,9 @@ def scan(root):
             decl = following[0].strip()
             if decl.startswith("//"):
                 decl = decl[2:].lstrip()
+            if not TEXT_START <= int(address[1], 16) < TEXT_END:
+                unresolved.append((address[1].lower(), loc, decl))
+                continue
             macro = MACRO.match(decl)
             if macro:
                 found[address[1].lower()].append((macro[1], "address_binding", loc))

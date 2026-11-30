@@ -30,12 +30,18 @@ See the [workstream board](STATUS.md) for implemented code and open work.
 ## Master function board
 
 ```sh
+python3 portable/tools/compare_recovery.py --check --output-dir build/portable/board
 python3 portable/tools/function_board.py --output-dir build/portable/board
 ```
 
-One primary row per annotated original address, with source locations and
-aliases. The extraction is based on checked-in `<LegoRR.exe @…>` comments,
-not a disassembly census. Some originals have only declarations or bindings;
+The primary report `recovery-comparison.csv` joins every address in
+`original-functions.csv` to local C++ annotations. The original index has
+been generated from upstream's [pinned Ghidra-derived Masterpiece export](https://github.com/trigger-segfault/legorockraiders-analysis/blob/f206b92c470a7fd1a4b21edc1ea05c3d12229a19/data/source_dump/source.h).
+It contains symbols and addresses, not binary code or decompiled bodies.
+The local scan only counts addresses inside executable text; data/import
+annotations such as `timeGetTime`'s IAT slot stay in the audit CSV. The
+export is the documented function universe, not proof of an exhaustive
+instruction-level census. Some originals have only declarations or bindings;
 some annotations identify data. Inspect the unclassified CSV to review
 parser omissions rather than silently dropping them from the audit trail.
 A recovered body is source evidence only, not evidence of portable behavior.
