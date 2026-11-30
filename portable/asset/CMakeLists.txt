@@ -1,0 +1,8 @@
+add_library(openlrr_asset STATIC Rnc.cpp RncBridge.cpp Wad.cpp)
+target_include_directories(openlrr_asset PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_features(openlrr_asset PUBLIC cxx_std_20)
+if(BUILD_TESTING)
+    add_executable(openlrr_asset_test AssetTest.cpp)
+    target_link_libraries(openlrr_asset_test PRIVATE openlrr_asset)
+    add_test(NAME openlrr_asset_test COMMAND openlrr_asset_test)
+endif()

@@ -1,0 +1,35 @@
+# Portable WWAD asset intake
+
+The independent C++20 decoder follows the recovered Windows behavior and
+format layout in `src/openlrr/engine/util/Compress.cpp` and `Compress.h`.
+Method 2 uses the marker's explicit continue/end bit in addition to output
+length. ScummVM's RNC Method 2 implementation corroborates that interpretation;
+no third-party decoder source is incorporated. The byte readers, CRC,
+Huffman machinery and bounds contracts are portable and independent of the
+legacy executable addresses. Encrypted streams are not supported.
+
+The asset module reads stored and RNC-compressed WWAD entries. The caller
+controls all output allocations and should enforce a per-resource size cap.
+`RncBridge.h` exposes a C ABI for callers with an already parsed RNC entry;
+it is not wired into the existing Swift application in this change.
+
+From the repository root (requires a C++20 compiler):
+
+```bash
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror portable/asset/*.cpp -o /tmp/openlrr_asset_test
+/tmp/openlrr_asset_test
+/tmp/openlrr_asset_test --wad /path/to/your/LegoRR0.wad
+```
+
+The optional WWAD check reads the user's local retail files, prints method
+counts and verifies the compressed entries' checksums without writing any
+assets. Repeat for `LegoRR1.wad`. Passing archive tests with no RNC2 entries
+does not establish retail RNC2 parity.
+
+To compare against the independently maintained ProPackED v1.8 command-line
+tool (lab313ru/rnc_propack_source, revision `499e8128f9a3890cb4d287a11608b3ae1e0df440`),
+supply a locally compiled executable; the script does not download or bundle it:
+
+```bash
+python3 portable/asset/differential.py /tmp/openlrr_asset_test /path/to/propack
+```
