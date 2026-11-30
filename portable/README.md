@@ -23,6 +23,10 @@ On Apple Silicon configure with `-DCMAKE_OSX_ARCHITECTURES=arm64`, use a
 fresh build directory and run the tests there before marking ARM64 evidence.
 Do not count cross-compilation or a synthetic test as a retail-game check.
 
+## Development status
+
+See the [workstream board](STATUS.md) for implemented code and open work.
+
 ## Master function board
 
 ```sh

@@ -16,3 +16,8 @@ address,portable_cpp,windows_dependencies_removed,portable_compile,regression_te
 0x0045d7b0,partial,partial,yes,yes,unknown,no,unknown,Priority enablement state only; PR 109
 0x0045db30,yes,yes,yes,yes,unknown,no,unknown,Ordered one-hop PTL translation; PR 106 and openlrr_ptl_tests
 0x0046d640,partial,partial,yes,yes,unknown,no,unknown,Wheel and chassis motion math only; openlrr vehicle CTest
+0x0049ca80,partial,partial,yes,yes,unknown,no,unknown,Exact-sized C bridge instead of legacy dynamic allocation; PR 112
+0x0049cb00,yes,yes,yes,yes,unknown,no,unknown,Portable RNC dispatch and verification; PR 112 and openlrr_asset_test
+0x0049cba0,yes,yes,yes,yes,unknown,no,unknown,Portable RNC1 output compared to ProPack; PR 112
+0x0049cd20,yes,yes,yes,yes,unknown,no,unknown,Portable RNC2 output compared to ProPack; PR 112
+0x0048b7a0,partial,partial,yes,yes,unknown,no,unknown,Portable WWAD namespace parser and entry decode; PR 112
