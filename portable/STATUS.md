@@ -29,11 +29,7 @@ Source: upstream's pinned [Ghidra-derived Masterpiece symbol inventory](https://
 | No matching local function annotation | 44 |
 | **Total** | **2,791** |
 
-**Native C++ is a separate measure:** 11 addresses have an implemented portable
-operation, 18 have partial counterparts, and all 29 have Linux compile evidence.
-28 have regression coverage marked yes; one is partial. None of these 29
-records is marked integrated into the full C++ game or verified against retail
-gameplay. Some assets and modules do not map one-to-one to executable functions.
+**Native C++ is a separate measure:** see the [live progress dashboard](progress/README.md) for the latest generated operation counts and test evidence. Some assets and modules do not map one-to-one to executable functions.
 
 The 65.2% is **inherited plus current recovered source coverage**, not port
 completion. A body can still contain dependencies or have incorrect behavior.

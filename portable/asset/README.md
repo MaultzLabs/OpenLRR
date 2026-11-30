@@ -20,7 +20,7 @@ new bounded decoder rather than maintaining a second production implementation.
 From the repository root (requires a C++20 compiler):
 
 ```bash
-g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror portable/asset/*.cpp -o /tmp/openlrr_asset_test
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror portable/asset/{AssetTest,Rnc,RncBridge,Wad}.cpp -o /tmp/openlrr_asset_test
 /tmp/openlrr_asset_test
 /tmp/openlrr_asset_test --wad /path/to/your/LegoRR0.wad
 ```
@@ -37,3 +37,10 @@ supply a locally compiled executable; the script does not download or bundle it:
 ```bash
 python3 portable/asset/differential.py /tmp/openlrr_asset_test /path/to/propack
 ```
+
+`TerrainTexture.h` also joins the recovered terrain atlas path mapping to
+`WadView`: material IDs resolve to archived BMPs and produce cached, top-down
+RGBA8. The decoder retains the recovered archive tool's opaque 8/24/32-bit
+uncompressed BMP behavior. Retail color-key/alpha policy and rendering still
+require verification. CTest checks stored and RNC2 BMPs, palette and row
+orientation, truncation, malformed dimensions, resource budget, and cache reuse.

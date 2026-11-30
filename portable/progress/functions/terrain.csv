@@ -14,6 +14,12 @@ address,original_symbol,source_status,cpp_operation,linux_compile,regression_tes
 0x0040f260,Fallin_Block_FUN_0040f260,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
 0x0040f510,Fallin_Initialise,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
 0x0040f520,Fallin_LandSlideDoCaveIn,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
+0x0042b440,Lego_LoadMapSet,Windows binding,partial,yes,yes,unknown,no,unknown,Checked source MAP and dimension loading; no live map integration; PR 115
+0x0042bc50,Lego_LoadPreDugMap,Windows binding,partial,yes,yes,unknown,no,unknown,Predug MAP bytes and dimensions only; PR 115
+0x0042c3b0,Lego_LoadTerrainMap,C++ body,partial,yes,yes,unknown,no,unknown,Terrain MAP bytes and dimensions only; PR 115
+0x0042c5d0,Lego_LoadCryOreMap,Windows binding,partial,yes,yes,unknown,no,unknown,CryOre MAP bytes and dimensions only; PR 115
+0x0042c690,Lego_LoadPathMap,Windows binding,partial,yes,yes,unknown,no,unknown,Power path MAP bytes and dimensions only; PR 115
+0x0042cbc0,Lego_LoadBlockPointersMap,Windows binding,partial,yes,yes,unknown,no,unknown,Block pointers MAP bytes and dimensions only; PR 115
 0x0044c9d0,LightEffects_Initialise,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
 0x0044ca20,LightEffects_ResetSpotlightColour,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
 0x0044ca50,LightEffects_SetDisabled,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,

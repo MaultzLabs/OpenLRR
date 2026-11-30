@@ -15,7 +15,7 @@ if(OPENLRR_SANITIZE)
     endif()
 endif()
 # Each independently reviewed workstream provides its own target and tests.
-foreach(module IN ITEMS core asset terrain construction ai vehicles missions platform audio)
+foreach(module IN ITEMS core asset level terrain construction ai vehicles missions platform audio sim)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${module}/CMakeLists.txt")
         add_subdirectory(${module})
     endif()

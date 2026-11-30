@@ -15,17 +15,17 @@ from compare_recovery import INDEX
 PORT = ROOT / "portable"
 DIR = PORT / "progress"
 GROUPS = {
-    "assets": ("Asset loading & formats", "WWAD/RNC and WAV libraries tested on Linux; original archive parity and live asset use still need proof.",
+    "assets": ("Asset loading & formats", "WWAD/RNC, WAV and atlas BMP loading/caching tested on Linux; original archive parity and live rendering still need proof.",
                "Wad File Config BMP Bmp Image Compress RNC Rnc Lws Lwo Mesh Animation Flic Detail Loader LoadSaveLoad"),
     "terrain": ("Terrain, fog & resources", "Coordinate, height, wall, foundation, texture and water math tested; retail mesh and rendering not wired.",
                 "Map3D Map3d Map Surface World Water Roof Erode Fallin RockFall DynamicPM CryOre Block Fog LightEffects"),
-    "raiders": ("Raiders, simulation & jobs", "AI priorities tested; autonomous jobs, pathing, drilling and hauling not integrated.",
+    "raiders": ("Raiders, simulation & jobs", "AI priorities and an isolated drill/collect/deposit loop tested. Autonomous scheduling and the retail map connection are not integrated.",
                  "AITask AIPriority AI Priorities LegoObject Object LiveObject LegoGameTeleporter Teleporter Route Routing Collision Bubble DamageFont"),
     "buildings": ("Buildings, power & upgrades", "Power-grid traversal tested; placement, build queues, upgrades and production not integrated.",
                    "Building Construction Resource Power Upgrade Dependencies Fence ElectricFence SelectPlace"),
     "vehicles": ("Vehicles, creatures & combat", "Vehicle pose and wheel math tested; vehicles, monsters and combat not integrated.",
                   "Vehicle Creature Spider SpiderWeb RockMonster Weapon Weapons Projectile SmallSpider Slug Flocks"),
-    "missions": ("Levels, scripts & campaign", "PTL translation tested; mission startup, NERPs, objectives, tutorials and save/reload not integrated.",
+    "missions": ("Levels, scripts & campaign", "PTL and standalone Level01 map loading tested on synthetic archives; retail startup, NERPs and saves are not connected.",
                  "PTL Ptl NERPs NERPS NERPsRuntime NERP Level Objective Objectives Mission Game GameState ObjectRecall Save SaveGame"),
     "interface": ("Menus, HUD, controls & radar", "Swift reference only for tested UI pieces. No standalone C++ player interface.",
                   "FrontEnd Interface Advisor Panel Radar RadarMap Reward Input Keys Keyboard Pointer Info HelpWindow TextMessage TextMessages Text ObjInfo Menu Dialog"),
@@ -48,6 +48,10 @@ HEADERS = ("address", "original_symbol", "source_status", "cpp_operation", "linu
 
 
 def group_for(symbol, source):
+    if symbol.startswith(("Lego_LoadMap", "Lego_LoadPreDug", "Lego_LoadTerrain", "Lego_LoadCryOre", "Lego_LoadPath", "Lego_LoadBlockPointers")):
+        return "terrain"
+    if symbol.startswith("Lego_LoadLevel"):
+        return "missions"
     names = [symbol, source.get("original_function", "").rsplit("::", 1)[-1]]
     for loc in source.get("source_locations", "").split(";"):
         if loc:

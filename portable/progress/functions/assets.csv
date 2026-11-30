@@ -221,7 +221,7 @@ address,original_symbol,source_status,cpp_operation,linux_compile,regression_tes
 0x00488c90,Lws_Free,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
 0x00488d30,Lws_FreeNode,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
 0x00489a90,AnimClone_IsLws__Flic_GetWidth,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
-0x00489ef0,BMP_Parse,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
+0x00489ef0,BMP_Parse,C++ body,partial,yes,yes,unknown,no,unknown,Uncompressed terrain BMP decoding and atlas cache; stored and RNC2 synthetic WWAD fixtures
 0x0048a030,BMP_Cleanup,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
 0x0048b760,GetFileName,C++ body,unknown,unknown,unknown,unknown,unknown,unknown,
 0x0048b7a0,Wad_Load,C++ body,partial,yes,yes,unknown,no,unknown,Portable WWAD namespace parser and entry decode; PR 112

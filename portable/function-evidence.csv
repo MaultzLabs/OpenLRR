@@ -28,3 +28,11 @@ address,portable_cpp,windows_dependencies_removed,portable_compile,regression_te
 0x004517b0,partial,partial,yes,yes,unknown,no,unknown,Recovered two-diagonal normals prototype; PR 113 geometry regression
 0x00450c20,partial,partial,yes,yes,unknown,no,unknown,Recovered active tile wobble state; PR 113 water UV regression
 0x00450e20,partial,partial,yes,yes,unknown,no,unknown,Recovered UV target prototype without renderer or retail RNG; PR 113
+0x00489ef0,partial,partial,yes,yes,unknown,no,unknown,Uncompressed terrain BMP decoding and atlas cache; stored and RNC2 synthetic WWAD fixtures
+0x004297c0,partial,partial,yes,yes,unknown,no,unknown,Level01 map bootstrap only; no retail game or scripts; PR 115
+0x0042b440,partial,partial,yes,yes,unknown,no,unknown,Checked source MAP and dimension loading; no live map integration; PR 115
+0x0042bc50,partial,partial,yes,yes,unknown,no,unknown,Predug MAP bytes and dimensions only; PR 115
+0x0042c3b0,partial,partial,yes,yes,unknown,no,unknown,Terrain MAP bytes and dimensions only; PR 115
+0x0042c5d0,partial,partial,yes,yes,unknown,no,unknown,CryOre MAP bytes and dimensions only; PR 115
+0x0042c690,partial,partial,yes,yes,unknown,no,unknown,Power path MAP bytes and dimensions only; PR 115
+0x0042cbc0,partial,partial,yes,yes,unknown,no,unknown,Block pointers MAP bytes and dimensions only; PR 115
